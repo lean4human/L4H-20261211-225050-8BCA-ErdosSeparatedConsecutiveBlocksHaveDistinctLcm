@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For all positive integers $n,m,k,\\ell$ satisfying the assumptions, does",
+      "id": "positive-integer-universal-domain",
+      "lean_fragment": "∀ (n m k l : ℕ), 0 < n → 0 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n,m,k,\\ell$ be positive integers with $k>1$, $\\ell>1$, and $m>n+k$.",
+      "id": "length-and-gap",
+      "lean_fragment": "1 < k → 1 < l → n + k < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $a_1,\\ldots,a_r$, write $[a_1,\\ldots,a_r]$ for their least common multiple.",
+      "id": "consecutive-block-lcm",
+      "lean_fragment": "def erdosConsecutiveBlockLcm (n k : ℕ) : ℕ :=\n  ((List.range k).map (fun i => n + i + 1)).foldl Nat.lcm 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all positive integers $n,m,k,\\ell$ satisfying the assumptions, does\n\\[\n[n+1,\\ldots,n+k]\\ne[m+1,\\ldots,m+\\ell]\n\\]\nhold?\n\nOn the next printed page, Erdős wrote that the inequality might have a very small number of exceptions. The question here is the universal assertion displayed above.",
+      "id": "universal-lcm-inequality",
+      "lean_fragment": "erdosConsecutiveBlockLcm n k ≠ erdosConsecutiveBlockLcm m l",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ce5aa9314670c258a1c496dd4457f9305d32e5a",
+  "reading": {
+    "en": {
+      "contribution": "The formalization gives the least common multiple of each complete block and states the universal inequality for positive offsets, lengths of at least two and a strict gap.",
+      "credit": "Paul Erdős recalled his earlier conjecture in the cited 1985 paper. The date identifies the cited publication. On the next page he allowed for a very small number of possible exceptions.",
+      "motivation": "The highest power of each prime in a block determines its least common multiple. Erdős asked whether a strict gap guarantees different least common multiples for the two consecutive blocks.",
+      "statement": "For all positive integers $n,m,k,\\ell$ satisfying the assumptions, does\n\\[\n[n+1,\\ldots,n+k]\\ne[m+1,\\ldots,m+\\ell]\n\\]\nhold?\n\nOn the next printed page, Erdős wrote that the inequality might have a very small number of exceptions. The question here is the universal assertion displayed above.",
+      "title": "Erdős’s conjecture on least common multiples of separated blocks of consecutive integers"
+    },
+    "zh": {
+      "contribution": "形式命题为每个完整的连续整数块定义最小公倍数。起始参数为正、两块至少各有两项且严格分离时，命题断言两块的最小公倍数总是不同。",
+      "credit": "保罗·埃尔德什在所引一九八五年论文中回述了他此前提出的猜想，并在次页首句提到可能有极少数例外。一九八五年是该可核实出处的年份。",
+      "motivation": "一个连续整数块的最小公倍数由其中各素数的最高幂决定。埃尔德什问，两个严格分离的连续整数块，其最小公倍数是否一定不同。",
+      "statement": "对所有满足上述条件的正整数 $n,m,k,\\ell$，下式是否成立？\n\\[\n[n+1,\\ldots,n+k]\\ne[m+1,\\ldots,m+\\ell]\n\\]\n\n埃尔德什在下一印刷页提到，这个不等式可能有极少数例外。此处的问题是上式的严格全称断言。",
+      "title": "埃尔德什关于分离连续整数区间的最小公倍数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225050-8BCA-ErdosSeparatedConsecutiveBlocksHaveDistinctLcm",
+  "review_scope": {
+    "boundary_cases": "Length two is allowed for both blocks. At the smallest allowed right offset, exactly one integer lies in the gap.",
+    "correspondence": {
+      "conclusion": "For each admissible quadruple the least common multiples of the two inclusive consecutive blocks differ.",
+      "correspondence": "The four natural number binders and the guards express the manuscript domain. The two applications of the block definition supply the least common multiples in the final inequality.",
+      "definitions": "The square brackets denote the least common multiple of all entries. The mapped finite range enumerates each block from the offset plus one through the offset plus the length.",
+      "hypotheses": "Both offsets are positive integers. Each length strictly exceeds one and the right offset strictly exceeds the left offset plus the first length.",
+      "reviewer": "site-review-v58VtPNgd1YIFWuvlh_z8b9eSu-A9jnXmJPrbj8rNHM",
+      "scope": "Paul Erdős posed the universal conjecture. The qualification on the next page is qualitative. The following prime-factor-set and product comparisons each have their own bounds and conclusions.",
+      "source_statement": "Equation seventeen at the end of printed page 359 states the universal inequality. The opening sentence of printed page 360 records the possibility of very few exceptions."
+    },
+    "dependencies": "Target imports Mathlib and uses natural number order, finite list range, list mapping, list folding and natural number least common multiple.",
+    "domains": "The Lean target quantifies over natural numbers and its guards express the positive integer domain of the frozen manuscript.",
+    "nonvacuity": "Offsets one and four with lengths two and two yield the blocks from two to three and from five to six. All guards hold.",
+    "preparer": "site-publication-9ce5aa9314670c258a1c496dd4457f9305d32e5a",
+    "reviewer": "site-review-v58VtPNgd1YIFWuvlh_z8b9eSu-A9jnXmJPrbj8rNHM",
+    "source_sha256": "1e6487e1fce96f34742b761906885872917aeccaa15fb19199a7b4614a3ffbff",
+    "target_digest": "e5cbf8fc223c9a2799932183c278d1811495b41e4dbb4b3ac814d4dc456d4352"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 359, Equation Seventeen. Printed page 360, opening sentence. 印刷页第三百五十九页第十七式及第三百六十页第一句。",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős stated the conjecture in the cited 1985 paper and described it as having been posed earlier. 埃尔德什于所引一九八五年论文中重述了此前提出的猜想。",
+    "revision": "9ce5aa9314670c258a1c496dd4457f9305d32e5a",
+    "sha256": "1e6487e1fce96f34742b761906885872917aeccaa15fb19199a7b4614a3ffbff"
+  },
+  "source_digest": "1e6487e1fce96f34742b761906885872917aeccaa15fb19199a7b4614a3ffbff",
+  "sources": {
+    "README.md": {
+      "sha256": "1e6487e1fce96f34742b761906885872917aeccaa15fb19199a7b4614a3ffbff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The least common multiple of the integers from `n + 1` through `n + k`. -/\ndef erdosConsecutiveBlockLcm (n k : ℕ) : ℕ :=\n  ((List.range k).map (fun i => n + i + 1)).foldl Nat.lcm 1\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m k l : ℕ), 0 < n → 0 < m → 1 < k → 1 < l → n + k < m →\n    erdosConsecutiveBlockLcm n k ≠ erdosConsecutiveBlockLcm m l\n",
+    "state": "preparing",
+    "target_digest": "e5cbf8fc223c9a2799932183c278d1811495b41e4dbb4b3ac814d4dc456d4352"
+  },
+  "target_id": "proposition"
+}
