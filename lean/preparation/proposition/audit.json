@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In the positive-offset reading the first offset can be one, so the first integer in that block can be two.",
+      "clause": "positive-integer-universal-domain",
+      "conclusion": "For any given quadruple satisfying the guards, the least common multiples of the blocks are asserted to differ.",
+      "definitions": "The first two parameters are block offsets. The third and fourth count the terms in their respective blocks.",
+      "dependencies": "The natural number guards use the ordinary natural number addition and order provided in the Mathlib environment.",
+      "hypotheses": "The offsets are positive and each length exceeds one. Positivity of the right offset also follows from the strict gap.",
+      "nonvacuity": "Offsets one and four with lengths two and two give an admissible quadruple of positive integers.",
+      "quantifiers": "Lean binds each of the four parameters universally in the same order as the manuscript.",
+      "scope_and_credit": "The frozen manuscript makes explicit the positive-integer convention used to read the offsets in Erdős’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both lengths can be two. At equality of the right offset and last left term the blocks are adjacent. The first allowed right offset leaves one omitted integer.",
+      "clause": "length-and-gap",
+      "conclusion": "The bounds are antecedents of the asserted inequality of the two least common multiples.",
+      "definitions": "The left offset plus the left length gives the last left term. The right offset is one less than the first right term.",
+      "dependencies": "The comparisons are natural number inequalities and natural number addition gives the left endpoint of the gap.",
+      "hypotheses": "Both lengths strictly exceed one. The last left term is strictly smaller than the right offset.",
+      "nonvacuity": "Offsets one and four and lengths two and two satisfy the bounds. The right offset four exceeds the last left term three.",
+      "quantifiers": "The three strict bounds constrain every quadruple in the positive-integer domain.",
+      "scope_and_credit": "Erdős wrote these three strict inequalities immediately before the display of equation seventeen on page 359.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-fold value is one. At the minimum allowed length of two both endpoints are enumerated.",
+      "clause": "consecutive-block-lcm",
+      "conclusion": "The value for each side is the least common multiple of the complete list in the corresponding source brackets.",
+      "definitions": "The list range begins at zero and ends one before the length. Adding the offset and one enumerates the inclusive block. Folding least common multiple from one computes the least common multiple of the list.",
+      "dependencies": "The helper uses list range, list mapping, list folding and natural number least common multiple, with identity one.",
+      "hypotheses": "Both target lengths are at least two, so each list is nonempty. Positive offsets ensure the entries are positive.",
+      "nonvacuity": "For offset one and length two the list contains two and three and its least common multiple is six.",
+      "quantifiers": "The helper takes a natural number offset and length. It is applied to each of the two universally specified blocks.",
+      "scope_and_credit": "Erdős identifies the objects as least common multiples of consecutive integers in the paragraph introducing equation seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equation seventeen includes admissible small offsets, lengths of two and the smallest permitted gap. It supplies no additional size threshold.",
+      "clause": "universal-lcm-inequality",
+      "conclusion": "The final Lean inequality matches the source relation between the two least common multiples. Equality of an admissible pair refutes the universal claim.",
+      "definitions": "Each side denotes the least common multiple of the full consecutive block with its own offset and length.",
+      "dependencies": "Lean compares natural number values through inequality and uses the same local least common multiple helper for the two sides.",
+      "hypotheses": "The positive-integer domain, the strict length bounds and the strict gap give the antecedents of the inequality.",
+      "nonvacuity": "Blocks from two to three and from five to six satisfy the guards and have least common multiples six and thirty respectively.",
+      "quantifiers": "The words for every and the implication chain require inequality for each quadruple meeting the guards.",
+      "scope_and_credit": "Erdős attributes the conjecture to himself. His next-page qualification is qualitative. The frozen target represents his displayed universal assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d99b176dae7af721b2d8c87dd510085c447e2a83c189ca4db8bc8c8d1878a815",
+  "repository": "lean4human/L4H-20261211-225050-8BCA-ErdosSeparatedConsecutiveBlocksHaveDistinctLcm",
+  "reviewer_operation": "site-review-v58VtPNgd1YIFWuvlh_z8b9eSu-A9jnXmJPrbj8rNHM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source names the least common multiples of consecutive integers, specifies the strict length and separation bounds, and displays the universal inequality with both inclusive blocks. The manuscript makes the positive-integer domain explicit and records the author’s next-page remark about very few possible exceptions. The four anchored clauses account for the domain, both block definitions, every hypothesis and the inequality, including its universal direction. The following prime-factor-set and product questions each have separate statements.",
+  "source_digest": "1e6487e1fce96f34742b761906885872917aeccaa15fb19199a7b4614a3ffbff",
+  "target_id": "proposition"
+}
