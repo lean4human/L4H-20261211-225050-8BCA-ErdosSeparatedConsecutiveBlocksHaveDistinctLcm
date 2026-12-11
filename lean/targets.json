@@ -24,6 +24,30 @@
           "value": "此题考察最小公倍数中各素数的最高幂能否区分两个严格分离的连续整数区间。"
         }
       },
+      "review": {
+        "boundary_cases": "Length two is allowed for both blocks. At the smallest allowed right offset, exactly one integer lies in the gap.",
+        "correspondence": {
+          "conclusion": "For each admissible quadruple the least common multiples of the two inclusive consecutive blocks differ.",
+          "correspondence": "The four natural number binders and the guards express the manuscript domain. The two applications of the block definition supply the least common multiples in the final inequality.",
+          "definitions": "The square brackets denote the least common multiple of all entries. The mapped finite range enumerates each block from the offset plus one through the offset plus the length.",
+          "hypotheses": "Both offsets are positive integers. Each length strictly exceeds one and the right offset strictly exceeds the left offset plus the first length.",
+          "reviewer": "site-review-v58VtPNgd1YIFWuvlh_z8b9eSu-A9jnXmJPrbj8rNHM",
+          "scope": "Paul Erdős posed the universal conjecture. The qualification on the next page is qualitative. The following prime-factor-set and product comparisons each have their own bounds and conclusions.",
+          "source_statement": "Equation seventeen at the end of printed page 359 states the universal inequality. The opening sentence of printed page 360 records the possibility of very few exceptions."
+        },
+        "dependencies": "Target imports Mathlib and uses natural number order, finite list range, list mapping, list folding and natural number least common multiple.",
+        "domains": "The Lean target quantifies over natural numbers and its guards express the positive integer domain of the frozen manuscript.",
+        "evidence": {
+          "audit_sha256": "47309909952b3d320a669749cc3a8b3c10e4ba8d88d067f4ab232a4c19ccc3d0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d99b176dae7af721b2d8c87dd510085c447e2a83c189ca4db8bc8c8d1878a815"
+        },
+        "nonvacuity": "Offsets one and four with lengths two and two yield the blocks from two to three and from five to six. All guards hold.",
+        "preparer": "site-publication-9ce5aa9314670c258a1c496dd4457f9305d32e5a",
+        "reviewer": "site-review-v58VtPNgd1YIFWuvlh_z8b9eSu-A9jnXmJPrbj8rNHM",
+        "source_sha256": "1e6487e1fce96f34742b761906885872917aeccaa15fb19199a7b4614a3ffbff",
+        "target_digest": "e5cbf8fc223c9a2799932183c278d1811495b41e4dbb4b3ac814d4dc456d4352"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "9ce5aa9314670c258a1c496dd4457f9305d32e5a",
         "sha256": "1e6487e1fce96f34742b761906885872917aeccaa15fb19199a7b4614a3ffbff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e5cbf8fc223c9a2799932183c278d1811495b41e4dbb4b3ac814d4dc456d4352"
     }
   }
